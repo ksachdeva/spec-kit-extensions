@@ -23,4 +23,9 @@ Invoking a subagent requires 3 properties -
 
 * agentID = "general"
 * description = description extracted from file
-* prompt = body of the  file (i.e. content except for the front matter)
+* prompt = body of the file (excluding frontmatter), followed by the command's
+  task prompt with its target, scope, and any resolved persona, standard, or
+  context paths. Include only the context requested by the command.
+
+For `goldfish-explorer`, which has no packaged persona file, use `general`
+with the read-only scout prompt and source scope from the bootstrap command.
