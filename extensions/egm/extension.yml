@@ -3,7 +3,7 @@ schema_version: "1.0"
 extension:
   id: egm
   name: "Elephant-Goldfish Model"
-  version: "0.9.1"
+  version: "0.10.0"
   description: "Design with an elephant. Review with a goldfish."
   category: "process"
   effect: "read-write"
@@ -37,6 +37,9 @@ provides:
     - name: speckit.egm.review
       file: commands/speckit.egm.review.md
       description: "Run the EGM Goldfish review protocol and remediate approved findings"
+    - name: speckit.egm.lite
+      file: commands/speckit.egm.lite.md
+      description: "Use a lightweight EGM workflow for small changes and standalone diff reviews"
 
 tags:
   - "assessment"

@@ -24,3 +24,11 @@ You decide which questions matter, check the facts, and approve the changes. A r
 | `speckit.egm.resolve` | `/speckit.egm.resolve` | Evaluate Goldfish review findings and resolve them with the user |
 | `speckit.egm.review-loop` | `/speckit.egm.review-loop` | Orchestrate iterative Goldfish reviews and resolution |
 | `speckit.egm.review` | `/speckit.egm.review` | Run the EGM Goldfish review protocol and remediate approved findings |
+| `speckit.egm.lite` | `/speckit.egm.lite` | Use a lightweight EGM workflow for small changes and standalone diff reviews |
+
+For a small change, start with `/speckit.egm.lite <task>`. After the critique,
+reply `checklist` to generate `egm_lite_checklist.md`. Then use `review` or
+`goldfish` for a spec review, or approve implementation with `exec`. After
+implementation, use `review` or `goldfish` to review the diff. To review a diff
+or pull request directly, use `/speckit.egm.lite review <diff or PR>`.
+Goldfish reviews require a harness that can launch fresh-context subagents.
