@@ -19,8 +19,7 @@ the aligned problem and requirements from the brainstorm phase.
 
 ## Execution Constraints (CRITICAL)
 
-1.  You **MUST** read and apply the
-    execution instructions in
+1.  You **MUST** read and apply the *Drafting-Only Execution Rules* in
     `.specify/extensions/egm/resources/execution_instructions.md`.
 2.  **Artifact-First Delivery (MANDATORY)**: You are **STRICTLY FORBIDDEN** from
     presenting large proposals, drafts, summaries, or plans directly in the chat
@@ -94,7 +93,7 @@ this strict generation order:
 1.  **Visible Chat Summary & Link (FIRST)**: You **MUST** output conversational
     markdown text before the question gate. State which section was drafted or
     updated, highlight 2–3 key decisions or additions, and provide a link or
-    link or path to `design_draft.md`.
+    path to `design_draft.md`.
 2.  **Approval Gate (SECOND)**: In the same turn, present the single-select
     approval choice (using a structured question tool such as `ask_question`
     with `len(questions) == 1` and `is_multi_select: false` if your harness has
@@ -304,8 +303,10 @@ strictly:
         `"Please specify the custom target directory path where you would like
         to save the design document."` and yield active execution.
 
-3.  **Update Sitemap**: If `<DESIGN_DIR>/SITEMAP.md` exists, register the new
-    design in it (Link, Date, Author, Components, Description).
+3.  **Update Design Index**: If `<DESIGN_DIR>/SITEMAP.md` exists, register the
+    new design in it (Link, Date, Author, Components, Description).
+    Otherwise, if `<DESIGN_DIR>/README.md` exists, register the new design
+    there instead.
 
 4.  **Write doc**: Once finalized, write the contents of `design_draft.md` to
     the designated destination file at `<DESIGN_DIR>/<FEATURE>.md` using your

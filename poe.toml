@@ -1,6 +1,11 @@
 [tool.poe.tasks]
 fmt = "uv format --preview-features format"
-pre-commit = "uv run pre-commit run --all--files"
+pre-commit = "uv run pre-commit run --all-files"
+
+[tool.poe.tasks.update-submodule-egm]
+help = "Update elephant-goldfish-model to latest main"
+cmd = "git submodule update --init --remote -- submodules/elephant-goldfish-model"
+
 
 [tool.poe.tasks.release-extension]
 script = "scripts.release_component:release_extension(extension, version, _dry_run)"
