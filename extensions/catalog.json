@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-11-08T01:59:38Z",
+  "updated_at": "2026-11-29T01:59:38Z",
   "catalog_url": "https://raw.githubusercontent.com/ksachdeva/spec-kit-extensions/main/extensions/catalog.json",
   "extensions": {
     "egm": {
       "name": "Elephant-Goldfish Model",
       "id": "egm",
-      "version": "0.9.1",
-      "download_url": "https://github.com/ksachdeva/spec-kit-extensions/releases/download/egm-v0.9.1/egm-0.9.1.zip",
-      "sha256": "920f2570be2d40f2a5abe359dd7f58658e90aea317b38438bb8444f8a01d4deb",
+      "version": "0.10.0",
+      "download_url": "https://github.com/ksachdeva/spec-kit-extensions/releases/download/egm-v0.10.0/egm-0.10.0.zip",
+      "sha256": "07ab7f739a8d9db7e35722d1c56fdeb655f277d59cfa14aa046a649a402ea6ff",
       "description": "Design with an elephant. Review with a goldfish.",
       "author": "Kapil Sachdeva",
       "repository": "https://github.com/ksachdeva/spec-kit-extensions",
@@ -18,7 +18,7 @@
       "category": "process",
       "effect": "read-write",
       "provides": {
-        "commands": 7
+        "commands": 8
       },
       "tags": [
         "assessment",
