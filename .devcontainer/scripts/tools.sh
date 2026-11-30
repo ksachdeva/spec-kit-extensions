@@ -23,18 +23,5 @@ run_command() {
     fi
 }
 
-echo "Configuring opencode storage ..."
-run_command "sudo mkdir -p /opencode-storage"
-run_command "sudo chown -R ${USER} /opencode-storage"
-
 echo "install copilot ..."
 run_command "npm install -g @github/copilot"
-
-echo "install opencode ..."
-run_command "npm install -g --allow-scripts=@opencode/cli @opencode/cli"
-
-echo "install hunk ..."
-run_command "npm install -g hunkdiff"
-
-echo "install leaf ..."
-run_command "npm install -g @rivolink/leaf"

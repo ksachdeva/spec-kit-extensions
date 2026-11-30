@@ -9,8 +9,6 @@
     "PYTHONPYCACHEPREFIX": "/workspaces/.pycache",
     "EXT_HOST_WORKSPACE_FOLDER": "${localWorkspaceFolder}",
     "EXT_DEV_CONTAINER_WORKSPACE_FOLDER": "${containerWorkspaceFolder}",
-    "AZURE_OPENAI_API_KEY": "${localEnv:DEVCONTAINER_AZURE_OPENAI_API_KEY}",
-    "AZURE_RESOURCE": "${localEnv:DEVCONTAINER_AZURE_RESOURCE}",
     "OPENCODE_DB": "/opencode-storage/opencode.db",
     "HOST_SSH_PUBLIC_KEY": "${localEnv:DEVCONTAINER_SSH_PUBLIC_KEY}",
     "SSH_WORKSPACE": "/workspaces/spec-kit-extensions"
@@ -24,7 +22,9 @@
   },
   "runArgs": [
     "--add-host=host.docker.internal:host-gateway",
-    "--name=spec-kit-extensions"
+    "--name=spec-kit-extensions",
+    "--env-file",
+    "${localWorkspaceFolder}/.devcontainer/devcontainer.env"
   ],
   "customizations": {
     "vscode": {
@@ -70,11 +70,11 @@
     }
   },
   "features": {
-    "ghcr.io/devcontainers/features/common-utils:2.7.1": {
+    "ghcr.io/devcontainers/features/common-utils:2.7.2": {
       "installOhMyZshConfig": false,
       "configureZshAsDefaultShell": true
     },
-    "ghcr.io/devcontainers/features/node:2": {
+    "ghcr.io/devcontainers/features/node:2.1.2": {
       "version": "24",
       "pnpmVersion": "latest"
     },
@@ -82,10 +82,12 @@
     "ghcr.io/devcontainers-extra/features/ts-node:1": {},
     "ghcr.io/mikaello/devcontainer-features/modern-shell-utils:3.0.0": {},
     "ghcr.io/devcontainers-extra/features/uv:1": {},
-    "ghcr.io/devcontainers/features/docker-outside-of-docker:1.10.1": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1.10.3": {
       "moby": false
     },
-    "ghcr.io/devcontainers/features/sshd:1": {}
+    "ghcr.io/devcontainers/features/sshd:1": {},
+    "ghcr.io/ksachdeva/devcontainer-features/opencode:1.0.1": {},
+    "ghcr.io/ksachdeva/devcontainer-features/ssh-setup:1": {}
   },
   "mounts": [
     "source=devcontainer-zshhistory,target=/commandhistory,type=volume",
@@ -96,5 +98,6 @@
   "postCreateCommand": [
     "bash",
     ".devcontainer/scripts/post-create.sh"
-  ]
+  ],
+  "initializeCommand": "test -f \"${localWorkspaceFolder}/.devcontainer/devcontainer.env\" || touch \"${localWorkspaceFolder}/.devcontainer/devcontainer.env\"",
 }
